@@ -551,6 +551,26 @@ hr {
   text-underline-offset: 3px;
 }
 
+/* ---------- Visit counter ---------- */
+.visits {
+  display: none;
+  margin: 56px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--hero-muted);
+  font-size: 14px;
+}
+
+/* Vercount sets display: inline once it has a number. */
+.visits[style*="inline"] {
+  display: block !important;
+}
+
+.visits span {
+  color: var(--hero-text);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Reveal on scroll ---------- */
 .js .reveal {
   opacity: 0;
