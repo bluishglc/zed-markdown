@@ -45,7 +45,7 @@
   }
 }
   </script>
-  <link rel="stylesheet" href="../css/style.css?v=89b24fc8">
+  <link rel="stylesheet" href="../css/style.css?v=15e5136c">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -401,13 +401,12 @@
     </div>
     <div class="site-footer__bottom">
       <p>© 2026 Zed Markdown</p>
-      <!-- 访问次数由 Vercount 统计；取不到数据时不显示 -->
-      <p class="visits" id="vercount_container_site_pv"><svg aria-hidden="true"><use href="#i-eye"/></svg>本站总访问量 <strong id="vercount_value_site_pv"></strong> 次</p>
+      <!-- 访问次数来自 Vercount，由 main.js 填入；取不到数据时不显示 -->
+      <p class="visits" hidden><svg aria-hidden="true"><use href="#i-eye"/></svg>本站总访问量 <strong>…</strong> 次</p>
     </div>
   </div>
 </footer>
 
-<script src="../js/main.js"></script>
-<script defer src="https://events.vercount.one/js"></script>
+<script src="../js/main.js?v=bc3f49b6"></script>
 </body>
 </html>

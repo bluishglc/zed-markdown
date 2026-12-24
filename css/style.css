@@ -625,7 +625,7 @@ hr {
 }
 
 .visits {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 14px;
@@ -634,9 +634,8 @@ hr {
   white-space: nowrap;
 }
 
-/* Vercount sets display: inline once it has a number. */
-.visits[style*="inline"] {
-  display: inline-flex !important;
+.visits[hidden] {
+  display: none;
 }
 
 .visits svg {
