@@ -63,6 +63,7 @@
   <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></symbol>
   <symbol id="i-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5c-2.2 0-3.5 1.8-3.5 4.2 0 1.6-.3 2.6-1.4 4.1-1.3 1.8-2.6 4-2.1 6.4"/><path d="M12 2.5c2.2 0 3.5 1.8 3.5 4.2 0 1.6.3 2.6 1.4 4.1 1.3 1.8 2.6 4 2.1 6.4"/><path d="M5 17.2c-1 .6-1.8 1.4-1.2 2.4.7 1.1 3.1.9 4.6 1.6M19 17.2c1 .6 1.8 1.4 1.2 2.4-.7 1.1-3.1.9-4.6 1.6M8.4 21.2c1.2-1 2.3-1.3 3.6-1.3s2.4.3 3.6 1.3"/><circle cx="10.4" cy="7" r=".6" fill="currentColor"/><circle cx="13.6" cy="7" r=".6" fill="currentColor"/></g></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
 </svg>
 
 <!-- ============ Hero ============ -->
@@ -339,7 +340,7 @@
 </main>
 
 <!-- ============ 下载 ============ -->
-<footer class="download" id="download">
+<section class="download" id="download">
   <div class="container">
     <h2 class="download__title">全平台客户端</h2>
     <p class="download__text">支持 Windows、macOS、Linux 三大平台</p>
@@ -362,9 +363,47 @@
         <a class="btn btn--light btn--sm" href="https://github.com/bluishglc/zed-markdown-website/releases/download/v0.8.0/ZedMarkdown-0.8.0-x86_64.tar.gz">x86_64 · 下载 .tar.gz</a>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- 访问次数由 Vercount 统计；取不到数据时整条不显示 -->
-    <p class="visits" id="vercount_container_site_pv">本站总访问量 <span id="vercount_value_site_pv"></span> 次</p>
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="site-footer__name" href="#top"><img src="../images/favicon-192.png" alt="" width="36" height="36" loading="lazy">Zed Markdown</a>
+        <p>极速而优雅的 Markdown 编辑器。免费、原生，文档始终保存在你的电脑上。</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>功能</h2>
+        <ul>
+          <li><a href="#single-document-mode">双栏布局</a></li>
+          <li><a href="#views">三种视图</a></li>
+          <li><a href="#multi-document-mode">多文档模式</a></li>
+          <li><a href="#front-matter">front matter 预览</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2>资源</h2>
+        <ul>
+          <li><a href="#download">下载客户端</a></li>
+          <li><a href="https://github.com/bluishglc/zed-markdown-website/releases" target="_blank" rel="noopener">全部版本</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2>语言</h2>
+        <ul>
+          <li><a href="../" hreflang="en" lang="en" data-set-lang="en">English</a></li>
+          <li><a href="#top" aria-current="page">简体中文</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Zed Markdown</p>
+      <!-- 访问次数由 Vercount 统计；取不到数据时不显示 -->
+      <p class="visits" id="vercount_container_site_pv"><svg aria-hidden="true"><use href="#i-eye"/></svg>本站总访问量 <strong id="vercount_value_site_pv"></strong> 次</p>
+    </div>
   </div>
 </footer>
 
