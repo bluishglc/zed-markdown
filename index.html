@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // Pick the language before anything renders: a choice made with the language link wins,
+    // then the first of the browser's preferred languages that we have; otherwise English.
+    // Only this page redirects, so a link to zh/ always opens in Chinese.
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem("zed-markdown-lang"); } catch (e) {}
+      if (lang !== "en" && lang !== "zh") {
+        var preferred = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < preferred.length; i++) {
+          var match = /^(en|zh)\b/i.exec(preferred[i]);
+          if (match) { lang = match[1].toLowerCase(); break; }
+        }
+      }
+      // Opened from disk, a folder shows its file list, so name the file.
+      var page = location.protocol === "file:" ? "zh/index.html" : "zh/";
+      if (lang === "zh") location.replace(page + location.search + location.hash);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zed Markdown - A fast, elegant Markdown editor</title>
+  <meta name="description" content="Zed Markdown is an editor built around Markdown that handles any text file: native Rust GPUI rendering, synchronized side-by-side preview, single- and multi-document modes, Hexo-style front matter preview, and local documents you can back up with Git.">
+  <meta name="keywords" content="Zed Markdown, Markdown editor, GPUI, Rust, Hexo, side-by-side preview, text editor">
+  <link rel="canonical" href="https://bluishglc.github.io/zed-markdown-website/">
+  <link rel="alternate" hreflang="en" href="https://bluishglc.github.io/zed-markdown-website/">
+  <link rel="alternate" hreflang="zh-CN" href="https://bluishglc.github.io/zed-markdown-website/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://bluishglc.github.io/zed-markdown-website/">
+  <link rel="icon" type="image/png" href="images/app-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Icons: an inline SVG sprite, so the page needs no external resources -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 3.5-4 4-9.8 6.4"/></g></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-7 0-13 5-13 12v4"/><path d="M7 16h6c4 0 7-5 7-12"/><path d="M4 20l6-6"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v2.5"/></g></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></g></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5l7.5-1v7H3v-6zm0 13l7.5 1v-7H3v6zm8.5 1.2L21 21v-8.5h-9.5v7.2zm0-15.4v7.2H21V3l-9.5 1.3z" fill="currentColor"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5c-2.2 0-3.5 1.8-3.5 4.2 0 1.6-.3 2.6-1.4 4.1-1.3 1.8-2.6 4-2.1 6.4"/><path d="M12 2.5c2.2 0 3.5 1.8 3.5 4.2 0 1.6.3 2.6 1.4 4.1 1.3 1.8 2.6 4 2.1 6.4"/><path d="M5 17.2c-1 .6-1.8 1.4-1.2 2.4.7 1.1 3.1.9 4.6 1.6M19 17.2c1 .6 1.8 1.4 1.2 2.4-.7 1.1-3.1.9-4.6 1.6M8.4 21.2c1.2-1 2.3-1.3 3.6-1.3s2.4.3 3.6 1.3"/><circle cx="10.4" cy="7" r=".6" fill="currentColor"/><circle cx="13.6" cy="7" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></symbol>
+</svg>
+
+<!-- ============ Hero ============ -->
+<header class="hero" id="top">
+  <nav class="nav container">
+    <ul class="nav__links">
+      <li><a class="btn btn--wire btn--sm" href="zh/" hreflang="zh-CN" lang="zh-CN" data-set-lang="zh">中文</a></li>
+      <li><a class="btn btn--wire btn--sm" href="#download">Download</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero__content container">
+    <h1 class="hero__title reveal">
+      <img class="hero__logo" src="images/app-icon.png" alt="" width="512" height="512">
+      Zed Markdown
+    </h1>
+    <p class="hero__subtitle reveal">A fast, elegant Markdown editor</p>
+
+    <figure class="shot shot--hero reveal">
+      <img class="shot__image shot__image--float" src="images/hero-window.png" width="1755" height="1095"
+        fetchpriority="high" alt="The Zed Markdown welcome page">
+
+    </figure>
+
+    <a class="hero__down" href="#intro" aria-label="Scroll down">
+      <svg><use href="#i-down"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="features">
+
+  <!-- ============ Overview: three pictures side by side ============ -->
+  <section class="bloc" id="intro">
+    <div class="container">
+      <h2 class="bloc__title reveal">Built around Markdown, at home with any text file</h2>
+      <p class="bloc__text reveal">
+        Zed Markdown is a free editor that keeps your documents on your own machine. It starts quickly, runs smoothly and stays out of your way,
+        whether you are blogging, taking notes, writing technical docs, or just viewing and tweaking code and config files.
+        Side-by-side editing and preview, single- and multi-document modes, and Hexo-style front matter preview are all designed for writing;
+        a choice of themes, highlighting and formatting for mainstream languages, and Git backup and sync make it a handy text editor too.
+      </p>
+      <div class="grid-3">
+        <figure class="shot reveal">
+          <img class="shot__image" src="images/intro-article.png" width="1596" height="1053" loading="lazy"
+            alt="A blog post in the preview: a large title, then categories, tags and creation time, then the cover image">
+          <figcaption>Blog posts, notes and technical docs</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img class="shot__image" src="images/intro-code.png" width="1596" height="1052" loading="lazy"
+            alt="A Scala source file opened in Miscellaneous Files, with syntax highlighting and a code outline on the left">
+          <figcaption>Open and edit code and config files instantly</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img class="shot__image" src="images/intro-diagram.png" width="1596" height="1052" loading="lazy"
+            alt="Split view: Mermaid flowchart source on the left, the rendered flowchart in the preview on the right">
+          <figcaption>Mermaid flowcharts, sequence diagrams and more</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ No picture: GPUI performance ============ -->
+  <section class="bloc bloc--icon" id="performance">
+    <div class="container">
+      <div class="bloc__badge reveal"><svg><use href="#i-bolt"/></svg></div>
+      <h2 class="bloc__title reveal">Built on Rust and GPUI for top performance</h2>
+      <p class="bloc__text bloc__text--center reveal">
+        Zed Markdown is built on GPUI, a Rust UI framework that renders the interface on the GPU. It is compiled to native code, with no Electron and no browser engine.
+        Opening large documents, dragging panels and synchronized scrolling all feel light and smooth, and resource usage stays low. It is one of the most closely watched stacks for the next generation of desktop apps.
+      </p>
+      <div class="stats reveal">
+        <div class="stat"><strong>GPU</strong><span>UI rendering</span></div>
+        <div class="stat"><strong>Rust</strong><span>Native code</span></div>
+        <div class="stat"><strong>0</strong><span>Browser engines</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ Single-document mode + split view ============ -->
+  <section class="bloc" id="single-document-mode">
+    <div class="container">
+      <h2 class="bloc__title reveal">Made for writing: single-document mode and split view</h2>
+      <p class="bloc__text reveal">
+        In the default single-document mode, a window holds one article and no tab bar, so you can focus on the content.
+        Files you have viewed stay in the session: press <code>ctrl-tab</code>, or choose the open files list from the context menu, to bring them up at any time. Switching back is instant, with nothing to re-render.
+        Project search, key bindings, extensions, Git history and diffs open in their own windows and never displace the document you are writing.
+      </p>
+      <p class="bloc__text reveal">
+        Open a Markdown file and the editor and preview sit side by side, rendered live; other files fill the window in a single pane.
+        Scroll either side and the other follows at a steady pace, aligned by heading, paragraph and code block. It doesn't jump at images or diagrams, and both sides reach the top and bottom together.
+      </p>
+      <div class="bloc__actions reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Get the app</a>
+      </div>
+      <figure class="shot shot--wide reveal">
+        <video class="shot__video" src="images/side-by-side_en.mp4" autoplay muted loop playsinline preload="metadata"
+          aria-label="Split view in single-document mode: the Markdown editor on the left, the synchronized preview on the right"></video>
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ Three views ============ -->
+  <section class="bloc" id="views">
+    <div class="container">
+      <h2 class="bloc__title reveal">Editor, preview or split: switch in one step</h2>
+      <p class="bloc__text reveal">
+        Use the editor alone while drafting, the preview alone while proofreading, and both while polishing the layout. In single-document mode, one command cycles through the three views, or you can pick one from the context menu of the editor or preview;
+        the two panes can swap sides at any time. In multi-document mode, a Markdown tab switches between editing and preview in place and stays at the same paragraph. The view is saved with the window and survives a restart.
+      </p>
+      <div class="bloc__actions reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Get the app</a>
+      </div>
+      <figure class="shot shot--wide reveal">
+        <video class="shot__video" src="images/views.mp4" autoplay muted loop playsinline preload="metadata"
+          aria-label="Demo of switching between the editor, preview and split views"></video>
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ Multi-document mode + language extensions ============ -->
+  <section class="bloc" id="multi-document-mode">
+    <div class="container">
+      <h2 class="bloc__title reveal">A general text editor: multi-document mode and language extensions</h2>
+      <p class="bloc__text reveal">
+        If you want a text editor in the spirit of Notepad++, multi-document mode is the right fit: open many files in tabs, and split the editing area freely to view and edit them side by side.
+        Mainstream programming languages and config formats are highlighted and formatted; when you open a new type of file, you are prompted to install the matching language extension.
+      </p>
+      <p class="bloc__text reveal">
+        Choose a mode on the welcome guide at first launch, and switch whenever you like. A project shares one session across both modes, so the files you opened are not lost when you switch.
+      </p>
+      <div class="bloc__actions reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Get the app</a>
+      </div>
+      <figure class="shot shot--wide reveal">
+        <video class="shot__video" src="images/multi-document-mode.mp4" autoplay muted loop playsinline preload="metadata"
+          aria-label="Demo of multi-document mode: files in several languages open in tabs, with the editing area split"></video>
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ Miscellaneous files ============ -->
+  <section class="bloc" id="miscellaneous-files">
+    <div class="container">
+      <h2 class="bloc__title reveal">Double-click to open: Miscellaneous Files</h2>
+      <p class="bloc__text reveal">
+        Double-click a file in your file manager and it opens in the built-in Miscellaneous Files project, leaving the project you are writing in undisturbed.
+        Like Notepad++, it remembers the recent files you haven't closed (up to 50 by default) and restores them after a restart. It appears in the project list, so you can move between it and your regular projects at any time.
+      </p>
+      <div class="bloc__actions reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Get the app</a>
+      </div>
+      <figure class="shot shot--wide reveal">
+        <img class="shot__image" src="images/miscellaneous-files.png" width="1938" height="1210" loading="lazy"
+          alt="The Miscellaneous Files window: tabs for files from different folders, and a project list in the title bar with Miscellaneous Files and other projects">
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ Hexo front matter ============ -->
+  <section class="bloc" id="front-matter">
+    <div class="container">
+      <h2 class="bloc__title reveal">Hexo-style front matter preview</h2>
+      <p class="bloc__text reveal">
+        To work well with blogging systems, Zed Markdown reads front matter the way Hexo does: <code>title</code> becomes the article's main heading,
+        <code>categories</code>, <code>tags</code> and <code>date</code> form a single line beneath it, and <code>cover</code> is shown as the cover image.
+        Write your blog locally and see something close to the published result. Even if you don't use Hexo, adding these fields gives you a better preview.
+      </p>
+      <div class="bloc__actions reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Get the app</a>
+      </div>
+      <figure class="shot shot--wide reveal">
+        <img class="shot__image" src="images/front-matter.png" width="1936" height="1208" loading="lazy"
+          alt="Split view: front matter source on the left; on the right, the preview shows the title, a line with categories, tags and creation time, and the cover image">
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ Interface languages ============ -->
+  <section class="bloc" id="i18n">
+    <div class="container">
+      <h2 class="bloc__title reveal">English and Simplified Chinese interface</h2>
+      <p class="bloc__text reveal">
+        The interface is localizable and currently available in English and Simplified Chinese. Menus, context menus, settings, the welcome guide, the Git panel, the key binding editor and dialogs are all translated, while command names and Git terms stay in English for easy lookup.
+        Choose a language on the welcome guide at first launch, or change it later at the top of the General page in settings; you will be prompted to restart to apply it.
+      </p>
+      <div class="bloc__actions reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Get the app</a>
+      </div>
+      <figure class="shot shot--wide reveal">
+        <img class="shot__image" src="images/onboarding.png" width="1936" height="1208" loading="lazy"
+          alt="The welcome guide at first launch: choosing the document mode and interface language">
+      </figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ No picture: local storage + Git ============ -->
+  <section class="bloc bloc--icon" id="local-first">
+    <div class="container">
+      <div class="bloc__badge reveal"><svg><use href="#i-git"/></svg></div>
+      <h2 class="bloc__title reveal">Local storage, Git backup</h2>
+      <p class="bloc__text bloc__text--center reveal">
+        You have full sovereignty over your documents: everything is stored locally, no account is required, and telemetry is off by default.
+        When you want cloud backup or sync across devices, the built-in Git panel lets you commit, browse history and compare changes, and sync your documents to a private repository on GitHub or Gitee.
+      </p>
+      <div class="bloc__actions bloc__actions--center reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Download</a>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ No picture: themes, Vim, extensions ============ -->
+  <section class="bloc bloc--icon" id="toolkit">
+    <div class="container">
+      <div class="bloc__badge reveal"><svg><use href="#i-layers"/></svg></div>
+      <h2 class="bloc__title reveal">Themes, Vim and extensions, all included</h2>
+      <p class="bloc__text bloc__text--center reveal">
+        Several light and dark themes are built in, Vim mode is still here, and the extension marketplace works as usual, with highlighting and formatting for more languages, plus more themes.
+      </p>
+      <div class="bloc__actions bloc__actions--center reveal">
+        <a class="btn btn--wire btn--sm" href="#download">Download</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Key strengths ============ -->
+  <section class="bloc bloc--tint" id="advantages">
+    <div class="container">
+      <h2 class="bloc__title reveal">Why Zed Markdown</h2>
+      <p class="bloc__text bloc__text--center reveal">Native speed, focused writing, and documents that are always yours.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <svg class="card__icon"><use href="#i-bolt"/></svg>
+          <h3>Native GPU rendering</h3>
+          <p>Built on Rust and GPUI and compiled to native code, with no Electron or browser engine. Startup, scrolling and panel dragging feel light, and resource usage is low.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="card__icon"><use href="#i-feather"/></svg>
+          <h3>Designed for writing Markdown</h3>
+          <p>Single-document mode, split view with section-aligned scrolling, three views, Hexo-style article preview and consistent margins: every detail serves writing.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="card__icon"><use href="#i-code"/></svg>
+          <h3>A handy text editor, too</h3>
+          <p>Tabs and splits in multi-document mode, highlighting and formatting for mainstream languages, and double-click access through Miscellaneous Files make quick edits to code and config easy.</p>
+        </article>
+        <article class="card reveal">
+          <svg class="card__icon"><use href="#i-lock"/></svg>
+          <h3>Free, and your documents are yours</h3>
+          <p>Free to use, with all documents stored locally, no account required and telemetry off by default. Back up and sync to your own private repository with Git.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ Download ============ -->
+<footer class="download" id="download">
+  <div class="container">
+    <h2 class="download__title">Available on every desktop platform</h2>
+    <p class="download__text">For Windows, macOS and Linux</p>
+
+    <div class="platforms">
+      <div class="platform">
+        <svg class="platform__icon"><use href="#i-windows"/></svg>
+        <h3>Windows</h3>
+        <a class="btn btn--light btn--sm is-disabled" href="#download" aria-disabled="true">x64 · Coming soon</a>
+      </div>
+      <div class="platform">
+        <svg class="platform__icon"><use href="#i-apple"/></svg>
+        <h3>macOS</h3>
+        <a class="btn btn--light btn--sm is-disabled" href="#download" aria-disabled="true">Apple Silicon · Coming soon</a>
+        <a class="btn btn--light btn--sm is-disabled" href="#download" aria-disabled="true">Intel · Coming soon</a>
+      </div>
+      <div class="platform">
+        <svg class="platform__icon"><use href="#i-linux"/></svg>
+        <h3>Linux</h3>
+        <a class="btn btn--light btn--sm is-disabled" href="#download" aria-disabled="true">x86_64 · Coming soon</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
