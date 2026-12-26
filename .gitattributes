@@ -1,0 +1,5 @@
+# This repository hosts the website and releases of Zed Markdown, a Rust app.
+# Report the project language as Rust on GitHub.
+*.html linguist-language=Rust
+*.css  linguist-language=Rust
+*.js   linguist-language=Rust
