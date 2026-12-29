@@ -1,51 +1,48 @@
 # Zed Markdown
 
-[English](README.en.md) | 简体中文
+English | [简体中文](README.zh.md)
 
-[![Zed Markdown](https://zed-markdown.enlightgram.com/images/poster-web.png)](https://zed-markdown.enlightgram.com/)
+[![Zed Markdown](https://zed-markdown.enlightgram.com/images/poster-web_en.png)](https://zed-markdown.enlightgram.com/)
 
-Zed Markdown 是一款以 Markdown 为核心，兼顾各类文本文件的编辑器，免费、本地化存储，基于卓越的 Rust GPUI 框架，启动快捷，运行流畅，界面整洁纯净，适用于博客、笔记、技术文档的编写以及代码和配置文件的即时查看与编辑。Zed Markdown 继承了知名编辑器 Zed 的设计风格，面向 Markdown 提供了多项增强功能，包括：双栏编辑预览、单文档和多文档两种运行模式、简体中文界面、Hexo 风格的 front matter 预览等，支持通过 Git 备份和同步文档，拥有多款主题，支持所有主流语言的着色与格式化。
+Zed Markdown is a free editor built around Markdown and at home with any text file. It keeps your documents on your own machine. Based on Rust and the excellent GPUI framework, it starts quickly, runs smoothly and has a clean, uncluttered interface, whether you are blogging, taking notes, writing technical docs, or just viewing and editing code and config files. Zed Markdown inherits the design of the well-known Zed editor and adds a number of enhancements for Markdown, including side-by-side editing and preview, single- and multi-document modes, an interface in English and Simplified Chinese, and Hexo-style front matter preview. It can back up and sync your documents with Git, comes with a choice of themes, and supports highlighting and formatting for all mainstream languages.
 
-### 基于 Rust GPUI 构建：极致性能
+### Built on Rust and GPUI for top performance
 
-Zed Markdown 基于 Rust 的 GPUI 框架构建，使用 GPU 渲染，原生编译，不依赖 Electron 或浏览器内核，拥有极高的性能和较低的资源占用率，是目前新一代桌面应用最炙手可热的技术堆栈。
+Zed Markdown is built on GPUI, a Rust UI framework that renders the interface on the GPU. It is compiled to native code, with no Electron and no browser engine, so it performs extremely well while using few resources. It is one of the most sought-after stacks for the next generation of desktop apps.
 
-![](https://zed-markdown.enlightgram.com/images/framework.png)
+![](https://zed-markdown.enlightgram.com/images/framework_en.png)
 
-### 面向 Markdown 写作：单文档模式 + 双栏布局
+### Made for writing Markdown: single-document mode and split view
 
-Zed Markdown 专门为 Markdown 写作定制了单文档模式 + 编辑/预览双栏布局。单文档模式的界面简洁、清爽，便于写作者聚焦内容编辑。同时，用户可以通过 `ctrl-tab` 快捷键随时呼出已打开的所有文件，方便在多个文件之间切换。编辑/预览双栏布局则是经典的 Markdown 编辑器布局，两个区域实时渲染，同步滚动，为用户提供一边编辑一边预览的舒适体验。
+Zed Markdown offers a single-document mode with a side-by-side editor and preview, designed specifically for writing Markdown. The interface of single-document mode is simple and clean, so you can focus on the content. Press `ctrl-tab` at any time to bring up all the files you have opened and switch between them easily. The side-by-side view is the classic Markdown editor layout: the preview renders live and both sides scroll in sync, so you can comfortably read the result as you write.
 
-![](https://zed-markdown.enlightgram.com/images/side-by-side.png)
+![](https://zed-markdown.enlightgram.com/images/side-by-side_en.png)
 
-### 通用文本编辑器：多文档模式 + 语言扩展
+### A general text editor: multi-document mode and language extensions
 
-如果用户需要的是一款类似 Notepad++ 那样的文本编辑器，那么  Zed Markdown 的多文档模式正是你所需要的。 该模式下支持以标签页形式打开多个文件，适合同时查看或编辑多个文本文件。还可以自由切分成多个 split，用于多文件的同时浏览和编辑。 
+If you want a text editor in the spirit of Notepad++, the multi-document mode of Zed Markdown is just what you need. It opens files in tabs, which suits viewing or editing several text files at once. You can also split the editing area freely to browse and edit multiple files side by side.
 
-![](https://zed-markdown.enlightgram.com/images/miscellaneous-files.png)
+![](https://zed-markdown.enlightgram.com/images/miscellaneous-files_en.png)
 
+### Hexo-style front matter preview
 
-### Hexo 风格的 front matter 预览
+To work well with blogging systems, Zed Markdown supports Hexo front matter. Write a post's metadata in native Hexo format in your local editor, and the cover, categories, tags and other supported fields are rendered right in the article. Even if you don't use Hexo, you can still add these fields to get a better preview.
 
-为了更好与博客系统对接，Zed Markdown 还支持了 Hexo 的 front matter 元数据，用户在本地编辑器中直接编写原生的 Hexo 格式的文章元数据，包括：封面、分类、标签等元数据都会直接在文章中渲染。即使不使用 Hexo，用户依然可以定义这些元数据，从而获得更好的渲染效果。 
+![](https://zed-markdown.enlightgram.com/images/front-matter_en.png)
 
-![](https://zed-markdown.enlightgram.com/images/front-matter.png)
+### English and Simplified Chinese interface
 
+The interface of Zed Markdown is localizable and currently available in English and Simplified Chinese. Choose a language on the welcome guide at first launch, or change it later at the top of the General page in settings; you will be prompted to restart to apply it.
 
-### 简体中文界面
+![](https://zed-markdown.enlightgram.com/images/onboarding_en.png)
 
-Zed Markdown 界面支持国际化，目前提供英语和简体中文两种语言，在设置界面 General 页最上方或首次启动的向导页切换，切换后弹窗提示重启。
+### Local storage and Git backup
 
-![](https://zed-markdown.enlightgram.com/images/onboarding.png)
+We believe you should have full sovereignty over your own documents, so Zed Markdown stores all of them locally. For cloud storage, backup and sync, Zed Markdown integrates with Git, so you can sync your documents to a private repository on GitHub or Gitee.
 
-### 本地化存储 + Git 备份
+![](https://zed-markdown.enlightgram.com/images/git_en.png)
 
-Zed Markdown 认为用户对自己文档应该拥有绝对的数字主权，所以，所有的文档都会本地化存储，至于云上的存储、备份和同步，Zed Markdown 提供了与 Git 的集成，用户可以将自己的文档同步到 GitHub 和 Gitee 的私有仓库中保存。
-
-![](https://zed-markdown.enlightgram.com/images/git.png)
-
-
-### 下载
+### Download
 
 | Platform | Package |
 |:---|:---|
@@ -53,4 +50,4 @@ Zed Markdown 认为用户对自己文档应该拥有绝对的数字主权，所�
 | Linux x86_64 | [ZedMarkdown-0.8.0-x86_64.tar.gz](https://github.com/bluishglc/zed-markdown/releases/download/v0.8.0/ZedMarkdown-0.8.0-x86_64.tar.gz) |
 | macOS | Coming soon |
 
-查看 [all releases](https://github.com/bluishglc/zed-markdown/releases)，或访问 [产品站点](https://zed-markdown.enlightgram.com/) 获得更多信息。
+See [all releases](https://github.com/bluishglc/zed-markdown/releases), or visit the [website](https://zed-markdown.enlightgram.com/) to learn more.
