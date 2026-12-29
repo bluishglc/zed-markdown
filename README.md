@@ -14,7 +14,7 @@ Zed Markdown 基于 Rust 的 GPUI 框架构建，使用 GPU 渲染，原生编�
 
 Zed Markdown 专门为 Markdown 写作定制了单文档模式 + 编辑/预览双栏布局。单文档模式的界面简洁、清爽，便于写作者聚焦内容编辑。同时，用户可以通过 `ctrl-tab` 快捷键随时呼出已打开的所有文件，方便在多个文件之间切换。编辑/预览双栏布局则是经典的 Markdown 编辑器布局，两个区域实时渲染，同步滚动，为用户提供一边编辑一边预览的舒适体验。
 
-![](https://zed-markdown.enlightgram.com/images/intro-article.png)
+![](https://zed-markdown.enlightgram.com/images/side-by-side.png)
 
 ### 通用文本编辑器：多文档模式 + 语言扩展
 
