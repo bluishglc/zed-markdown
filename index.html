@@ -64,7 +64,7 @@
   }
 }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=efbcf994">
+  <link rel="stylesheet" href="css/style.css?v=a5925a11">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -83,6 +83,9 @@
   <symbol id="i-linux" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5c-2.2 0-3.5 1.8-3.5 4.2 0 1.6-.3 2.6-1.4 4.1-1.3 1.8-2.6 4-2.1 6.4"/><path d="M12 2.5c2.2 0 3.5 1.8 3.5 4.2 0 1.6.3 2.6 1.4 4.1 1.3 1.8 2.6 4 2.1 6.4"/><path d="M5 17.2c-1 .6-1.8 1.4-1.2 2.4.7 1.1 3.1.9 4.6 1.6M19 17.2c1 .6 1.8 1.4 1.2 2.4-.7 1.1-3.1.9-4.6 1.6M8.4 21.2c1.2-1 2.3-1.3 3.6-1.3s2.4.3 3.6 1.3"/><circle cx="10.4" cy="7" r=".6" fill="currentColor"/><circle cx="13.6" cy="7" r=".6" fill="currentColor"/></g></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+  <symbol id="i-languages" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></g></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></symbol>
 </svg>
 
 <!-- ============ Hero ============ -->
@@ -90,8 +93,9 @@
   <nav class="nav container">
     <h1 class="nav__brand"><img src="images/app-icon.png" alt="" width="512" height="512">Zed Markdown</h1>
     <ul class="nav__links">
-      <li><a class="btn btn--wire btn--sm" href="zh/" hreflang="zh-CN" lang="zh-CN" data-set-lang="zh">中文</a></li>
-      <li><a class="btn btn--wire btn--sm" href="#download">Download</a></li>
+      <li><a class="btn btn--wire btn--sm btn--compact" href="zh/" hreflang="zh-CN" lang="zh-CN" data-set-lang="zh" title="中文"><svg class="btn__icon" aria-hidden="true"><use href="#i-languages"/></svg><span class="btn__label">中文</span></a></li>
+      <li><a class="btn btn--wire btn--sm btn--compact" href="https://github.com/bluishglc/zed-markdown" title="GitHub"><svg class="btn__icon" aria-hidden="true"><use href="#i-github"/></svg><span class="btn__label">GitHub</span></a></li>
+      <li><a class="btn btn--ink btn--wire btn--sm" href="#download"><svg class="btn__icon" aria-hidden="true"><use href="#i-download"/></svg>Download</a></li>
     </ul>
   </nav>
 
@@ -142,7 +146,7 @@
 
   <hr>
 
-  <!-- ============ No picture: GPUI performance ============ -->
+  <!-- ============ GPUI performance ============ -->
   <section class="bloc bloc--icon" id="performance">
     <div class="container">
       <div class="bloc__badge reveal"><svg><use href="#i-bolt"/></svg></div>
@@ -151,11 +155,10 @@
         Zed Markdown is built on GPUI, a Rust UI framework that renders the interface on the GPU. It is compiled to native code, with no Electron and no browser engine.
         Opening large documents, dragging panels and synchronized scrolling all feel light and smooth, and resource usage stays low. It is one of the most closely watched stacks for the next generation of desktop apps.
       </p>
-      <div class="stats reveal">
-        <div class="stat"><strong>GPU</strong><span>UI rendering</span></div>
-        <div class="stat"><strong>Rust</strong><span>Native code</span></div>
-        <div class="stat"><strong>0</strong><span>Browser engines</span></div>
-      </div>
+      <figure class="shot shot--wide reveal">
+        <img class="shot__image" src="images/framework_en.png" width="1917" height="1069" loading="lazy"
+          alt="Rust and GPUI: native compilation, GPU-accelerated interface and a low footprint, without Electron">
+      </figure>
     </div>
   </section>
 

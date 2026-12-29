@@ -89,6 +89,12 @@ hr {
   line-height: 1.6;
 }
 
+.btn__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 .btn--wire {
   border: 1px solid currentColor;
   color: var(--ink-soft);
@@ -189,6 +195,19 @@ hr {
   border-color: var(--hero-text);
 }
 
+/* The main action in the top bar is filled, so it stands out from the language link. */
+.hero .btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.hero .btn--ink:hover {
+  background: var(--ink-soft);
+  color: var(--paper);
+  border-color: var(--ink-soft);
+}
+
 .hero__content {
   text-align: center;
   padding-top: 8px;
@@ -276,6 +295,10 @@ hr {
 
 .bloc--icon {
   padding: 80px 0;
+}
+
+.bloc--icon .shot {
+  margin-top: 48px;
 }
 
 .bloc__badge {
@@ -423,30 +446,6 @@ hr {
 .grid-3 .shot__placeholder {
   aspect-ratio: 3 / 2;
   font-size: 13px;
-}
-
-/* ---------- Stats ---------- */
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 64px;
-  margin-top: 40px;
-}
-
-.stat {
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  font-size: 40px;
-  line-height: 1.1;
-  font-weight: 700;
-}
-
-.stat span {
-  color: var(--muted);
-  font-size: 14px;
 }
 
 /* ---------- Advantage cards ---------- */
@@ -724,12 +723,6 @@ hr {
     aspect-ratio: auto;
     min-height: 240px;
   }
-  .stats {
-    gap: 28px;
-  }
-  .stat strong {
-    font-size: 30px;
-  }
   .site-footer__main {
     grid-template-columns: repeat(2, 1fr);
     gap: 32px 24px;
@@ -737,5 +730,39 @@ hr {
   .site-footer__bottom {
     flex-direction: column;
     justify-content: center;
+  }
+}
+
+/* On phones the language and project buttons show only their icons, so the top bar stays on one line.
+   The labels stay available to screen readers. */
+@media (max-width: 480px) {
+  .nav {
+    gap: 6px;
+  }
+  .nav__brand {
+    gap: 6px;
+    font-size: 16px;
+  }
+  .nav__links {
+    gap: 4px;
+  }
+  .nav .btn--sm {
+    gap: 4px;
+    padding: 5px 8px;
+  }
+  .nav .btn--compact {
+    padding: 5px 7px;
+    min-height: 33px;
+  }
+  .nav .btn__icon {
+    width: 15px;
+    height: 15px;
+  }
+  .btn--compact .btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
