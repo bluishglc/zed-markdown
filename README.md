@@ -48,6 +48,7 @@ We believe you should have full sovereignty over your own documents, so Zed Mark
 |:---|:---|
 | Windows x64 | [ZedMarkdown-0.8.0-x86_64.exe](https://github.com/bluishglc/zed-markdown/releases/download/v0.8.0/ZedMarkdown-0.8.0-x86_64.exe) |
 | Linux x86_64 | [ZedMarkdown-0.8.0-x86_64.tar.gz](https://github.com/bluishglc/zed-markdown/releases/download/v0.8.0/ZedMarkdown-0.8.0-x86_64.tar.gz) |
-| macOS | Coming soon |
+| macOS (Apple Silicon) | [ZedMarkdown-0.8.0-aarch64.dmg](https://github.com/bluishglc/zed-markdown/releases/download/v0.8.0/ZedMarkdown-0.8.0-aarch64.dmg) |
+| macOS (Intel) | [ZedMarkdown-0.8.0-x86_64.dmg](https://github.com/bluishglc/zed-markdown/releases/download/v0.8.0/ZedMarkdown-0.8.0-x86_64.dmg) |
 
 See [all releases](https://github.com/bluishglc/zed-markdown/releases), or visit the [website](https://zed-markdown.enlightgram.com/) to learn more.
